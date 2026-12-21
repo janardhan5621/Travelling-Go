@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TravelGo — Cloud-based travel booking platform for flights, hotels, holiday packages, and seamless instant e-tickets synced across all your devices." />
+  <title>Traval Go — Cloud-Based Travel Booking Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Traval Go Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+          </svg>
+        </span>
+        <span class="brand-text">Traval<span>Go</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#explore" class="nav-link active">Explore</a>
+        <a href="#search-widget" class="nav-link" data-jump-tab="flights">Flights</a>
+        <a href="#search-widget" class="nav-link" data-jump-tab="hotels">Hotels</a>
+        <a href="#deals" class="nav-link">Cloud Deals</a>
+        <a href="#platform" class="nav-link">Cloud Platform</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="cloud-pill" id="cloudStatus" title="Synced with Traval Go Cloud">
+          <span class="cloud-dot" aria-hidden="true"></span>
+          <span class="cloud-label">Cloud Synced</span>
+        </div>
+
+        <label class="sr-only" for="currencySelect">Currency</label>
+        <select id="currencySelect" class="currency-select" aria-label="Select currency">
+          <option value="USD">$ USD</option>
+          <option value="INR">₹ INR</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+        </select>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button class="icon-btn badge-btn" id="wishlistBtn" type="button" aria-label="Open saved destinations" title="Saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button class="btn btn-outline btn-sm badge-btn" id="myTripsBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>My Trips</span>
+          <span class="badge-count inline-badge" id="tripsCount">0</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="authBtn" type="button">Sign In</button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================== HERO ======================== -->
+    <section class="hero">
+      <div class="hero-bg" role="img" aria-label="Aerial view of a turquoise coastal island paradise at sunset"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg>
+            Real-Time Cloud Booking Engine
+          </span>
+          <h1>Discover the world.<br />Book effortlessly in the cloud.</h1>
+          <p>Compare live fares, curated stays, and all-inclusive holiday packages with instant e-tickets synced across every device.</p>
+        </div>
+
+        <!-- Multi-Mode Search Widget -->
+        <div class="search-widget" id="search-widget">
+          <div class="search-tabs" role="tablist" aria-label="Booking category">
+            <button class="search-tab active" type="button" role="tab" aria-selected="true" data-tab="packages">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+              <span>Packages</span>
+            </button>
+            <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="buses"><span>🚌</span><span>Buses</span></button>
+            <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="trains"><span>🚆</span><span>Trains</span></button>
+            <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="flights">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              <span>Flights</span>
+            </button>
+            <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="hotels">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              <span>Hotels</span>
+            </button>
+            <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="transfers">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              <span>Transfers</span>
+            </button>
+          </div>
+
+          <form class="search-form" id="searchForm" autocomplete="off">
+            <div class="search-field" id="originField">
+              <label for="originInput" id="originLabel">From</label>
+              <input id="originInput" type="text" list="citiesList" placeholder="City or Airport" value="Bengaluru (BLR)" />
+            </div>
+
+            <button class="swap-btn" id="swapRouteBtn" type="button" title="Swap origin and destination" aria-label="Swap origin and destination">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+
+            <div class="search-field">
+              <label for="destInput" id="destLabel">Where to?</label>
+              <input id="destInput" type="text" list="citiesList" placeholder="Search destination, city or resort" />
+            </div>
+
+            <div class="search-field">
+              <label for="departDate" id="departLabel">Departure</label>
+              <input id="departDate" type="date" />
+            </div>
+
+            <div class="search-field">
+              <label for="returnDate" id="returnLabel">Return</label>
+              <input id="returnDate" type="date" />
+            </div>
+
+            <div class="search-field travelers-field">
+              <label for="travelersToggle">Travelers</label>
+              <button type="button" id="travelersToggle" class="travelers-trigger" aria-expanded="false">
+                <span id="travelersSummary">2 Guests · Economy</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="travelers-popover" id="travelersPopover" hidden>
+                <div class="pop-row">
+                  <div><strong>Adults</strong><small>Ages 12+</small></div>
+                  <div class="stepper">
+                    <button type="button" data-step="adults" data-delta="-1" aria-label="Decrease adults">−</button>
+                    <span id="adultsCount">2</span>
+                    <button type="button" data-step="adults" data-delta="1" aria-label="Increase adults">+</button>
+                  </div>
+                </div>
+                <div class="pop-row">
+                  <div><strong>Children</strong><small>Ages 2–11</small></div>
+                  <div class="stepper">
+                    <button type="button" data-step="children" data-delta="-1" aria-label="Decrease children">−</button>
+                    <span id="childrenCount">0</span>
+                    <button type="button" data-step="children" data-delta="1" aria-label="Increase children">+</button>
+                  </div>
+                </div>
+                <div class="pop-row column">
+                  <label for="cabinSelect"><strong>Cabin / Room Tier</strong></label>
+                  <select id="cabinSelect">
+                    <option value="Economy">Economy / Standard</option>
+                    <option value="Premium">Premium / Deluxe</option>
+                    <option value="Business">Business / Suite</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm full-width" id="applyTravelersBtn">Done</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary search-submit" type="submit">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search</span>
+            </button>
+          </form>
+
+          <datalist id="citiesList">
+            <option value="Bengaluru (BLR)"></option>
+            <option value="Mumbai (BOM)"></option>
+            <option value="New Delhi (DEL)"></option>
+            <option value="Santorini, Greece"></option>
+            <option value="Interlaken, Switzerland"></option>
+            <option value="Kyoto, Japan"></option>
+            <option value="Ubud, Bali"></option>
+            <option value="Udaipur, India"></option>
+            <option value="Dubai, UAE"></option>
+            <option value="Paris, France"></option>
+            <option value="Goa, India"></option>
+            <option value="Singapore (SIN)"></option>
+            <option value="London (LHR)"></option>
+          </datalist>
+
+          <div class="quick-searches">
+            <span>Popular:</span>
+            <button type="button" class="quick-chip" data-quick="Santorini">Santorini</button>
+            <button type="button" class="quick-chip" data-quick="Switzerland">Switzerland</button>
+            <button type="button" class="quick-chip" data-quick="Kyoto">Kyoto</button>
+            <button type="button" class="quick-chip" data-quick="Bali">Bali</button>
+            <button type="button" class="quick-chip" data-quick="Udaipur">Udaipur</button>
+            <button type="button" class="quick-chip" data-quick="Maldives">Maldives</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>180+</strong><span>Global Destinations</span></div>
+          <div class="hero-stat"><strong>99.99%</strong><span>Cloud Uptime</span></div>
+          <div class="hero-stat"><strong>2.4M+</strong><span>Bookings Synced</span></div>
+          <div class="hero-stat"><strong>4.9 ★</strong><span>Traveler Rating</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== DYNAMIC LIVE RESULTS (Flights / Hotels / Transfers) ======================== -->
+    <section class="section live-results-section" id="liveResultsSection" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" id="liveResultsKicker">Live Cloud Results</span>
+            <h2 id="liveResultsTitle">Available options</h2>
+            <p class="muted" id="liveResultsSubtitle"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" id="clearLiveResultsBtn">Back to Explore</button>
+        </div>
+        <div id="hotelFilterBar" class="results-controls" hidden style="margin:0 0 18px;">
+          <label class="muted" for="hotelMaxPrice">Maximum nightly price (USD)</label>
+          <input id="hotelMaxPrice" type="number" min="1" placeholder="Any price" style="max-width:150px;" />
+          <label class="muted" for="hotelMinRating">Minimum rating</label>
+          <select id="hotelMinRating" style="max-width:150px;"><option value="0">Any rating</option><option value="4">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select>
+        </div>
+        <div id="liveResultsList" class="live-results-list"></div>
+      </div>
+    </section>
+
+    <!-- ======================== EXPLORE DESTINATIONS ======================== -->
+    <section class="section" id="explore">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Curated Packages</span>
+            <h2>Trending destinations</h2>
+            <p class="muted">Handpicked cloud-verified stays and holiday packages with instant confirmation.</p>
+          </div>
+          <div class="results-controls">
+            <div class="price-filter">
+              <label for="maxPriceRange">Max: <strong id="maxPriceLabel">$2,500</strong></label>
+              <input id="maxPriceRange" type="range" min="300" max="2500" step="50" value="2500" />
+            </div>
+            <label class="sr-only" for="sortSelect">Sort destinations</label>
+            <select id="sortSelect" class="control-select">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: Highest First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-bar" id="categoryBar" role="group" aria-label="Filter destinations by category">
+          <button class="cat-pill active" type="button" data-category="all">All</button>
+          <button class="cat-pill" type="button" data-category="beach">Beaches</button>
+          <button class="cat-pill" type="button" data-category="mountain">Mountains</button>
+          <button class="cat-pill" type="button" data-category="heritage">Heritage</button>
+          <button class="cat-pill" type="button" data-category="city">City Breaks</button>
+          <button class="cat-pill" type="button" data-category="honeymoon">Honeymoon</button>
+          <button class="cat-pill" type="button" data-category="luxury">Luxury</button>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCountText">Showing 6 destinations</span>
+          <button class="link-btn" type="button" id="resetFiltersBtn" hidden>Reset filters</button>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== DEALS & COUPONS ======================== -->
+    <section class="section deals-section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Limited Cloud Drops</span>
+            <h2>Exclusive promo codes</h2>
+            <p class="muted">Click any code to copy and apply it during checkout for instant savings.</p>
+          </div>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== CLOUD PLATFORM SECTION ======================== -->
+    <section class="section platform-section" id="platform">
+      <div class="container">
+        <div class="platform-grid">
+          <div class="platform-copy">
+            <span class="section-kicker">Cloud-Native Architecture</span>
+            <h2>Built for speed, reliability &amp; global scale</h2>
+            <p class="muted">
+              Traval Go leverages distributed cloud infrastructure to synchronize fares, inventory, bookings, and e-tickets in real time across web and mobile devices.
+            </p>
+            <div class="features-mini-grid">
+              <div class="mini-feature">
+                <div class="feature-icon sky">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </div>
+                <div>
+                  <h3>Real-Time Cloud Sync</h3>
+                  <p>Itineraries, wishlists, and PNR updates persist instantaneously across sessions.</p>
+                </div>
+              </div>
+              <div class="mini-feature">
+                <div class="feature-icon emerald">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <h3>Zero-Trust Security</h3>
+                  <p>Tokenized demo payments and encrypted traveler profiles protect every trip.</p>
+                </div>
+              </div>
+              <div class="mini-feature">
+                <div class="feature-icon amber">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                  <h3>Sub-200ms Edge Search</h3>
+                  <p>Smart caching and global edge routing deliver fast search results anywhere.</p>
+                </div>
+              </div>
+              <div class="mini-feature">
+                <div class="feature-icon violet">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+                </div>
+                <div>
+                  <h3>Instant Digital E-Tickets</h3>
+                  <p>Printable QR boarding vouchers generated the moment your booking confirms.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-card" aria-label="Cloud architecture overview">
+            <div class="arch-header">
+              <span class="arch-title">System Flow</span>
+              <span class="arch-status"><span class="cloud-dot"></span> All Systems Operational</span>
+            </div>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <span class="node-badge">Client Layer</span>
+                <strong>Traval Go Web App</strong>
+                <small>Responsive HTML5 · CSS3 · ES6+</small>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">↓</div>
+              <div class="arch-node accent">
+                <span class="node-badge">Edge / API Gateway</span>
+                <strong>Booking &amp; Fare Microservices</strong>
+                <small>Flights · Hotels · Packages · Auth</small>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">↓</div>
+              <div class="arch-row">
+                <div class="arch-node small">
+                  <span class="node-badge">Cloud DB</span>
+                  <strong>Sync Store</strong>
+                  <small>Trips &amp; Profiles</small>
+                </div>
+                <div class="arch-node small">
+                  <span class="node-badge">Queue</span>
+                  <strong>E-Ticket Engine</strong>
+                  <small>PNR &amp; Alerts</small>
+                </div>
+              </div>
+            </div>
+            <div class="arch-metrics">
+              <div><strong>142ms</strong><span>Avg Latency</span></div>
+              <div><strong>3 Regions</strong><span>Active Failover</span></div>
+              <div><strong>99.99%</strong><span>SLA Target</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== REVIEWS ======================== -->
+    <section class="section reviews-section">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-kicker">Traveler Stories</span>
+          <h2>Loved by explorers worldwide</h2>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== NEWSLETTER ======================== -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div>
+            <h2>Get instant cloud fare drop alerts</h2>
+            <p>Subscribe for weekly flight deals, hidden escapes, and member-only promo codes.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input id="newsletterEmail" type="email" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-dark">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </span>
+          <span class="brand-text">Traval<span>Go</span></span>
+        </a>
+        <p>Cloud-Based Travel Booking Platform designed for effortless discovery, live fare comparison, and instant digital itineraries.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#explore">Explore Packages</a></li>
+          <li><a href="#search-widget" data-jump-tab="flights">Book Flights</a></li>
+          <li><a href="#search-widget" data-jump-tab="hotels">Find Hotels</a></li>
+          <li><a href="#deals">Promo Codes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cloud Services</h4>
+        <ul>
+          <li><a href="#platform">Architecture</a></li>
+          <li><a href="#platform">Real-Time Sync</a></li>
+          <li><a href="#platform">Security &amp; Privacy</a></li>
+          <li><a href="#platform">24/7 Concierge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>support@travalgo.cloud</li>
+          <li>+1 (800) 555-0199</li>
+          <li>Global Cloud Regions: US · EU · AP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="yearNow"></span> Traval Go. All rights reserved. Demo frontend using simulated cloud persistence.</span>
+      <div class="footer-links">
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== DESTINATION DETAIL MODAL ======================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="modal modal-lg">
+      <button class="modal-close" type="button" data-close-modal="detailModal" aria-label="Close modal">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================== CHECKOUT / BOOKING MODAL ======================== -->
+  <div class="modal-backdrop" id="seatSelectionModal" role="dialog" aria-modal="true" aria-labelledby="seatSelectionTitle" hidden>
+    <div class="modal modal-md">
+      <button class="modal-close" type="button" data-close-modal="seatSelectionModal" aria-label="Close seat selection">✕</button>
+      <div class="modal-head"><div><span class="section-kicker">TravelGo seat selection</span><h2 id="seatSelectionTitle">Choose your seats</h2><p class="muted">Demo seat layout — availability is not connected to a real operator.</p></div></div>
+      <div id="seatGrid" class="seat-grid" aria-label="Available seats"></div>
+      <p id="selectedSeatSummary" class="muted">No seats selected</p>
+      <button id="continueSeatSelectionBtn" class="btn btn-primary" type="button" disabled>Continue to booking</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
+    <div class="modal modal-lg">
+      <button class="modal-close" type="button" data-close-modal="bookingModal" aria-label="Close modal">✕</button>
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Secure Cloud Checkout</span>
+          <h2 id="bookingTitle">Complete your booking</h2>
+        </div>
+        <div class="step-indicators" id="stepIndicators">
+          <span class="step-pill active" data-step-ind="1">1. Details</span>
+          <span class="step-pill" data-step-ind="2">2. Payment</span>
+          <span class="step-pill" data-step-ind="3">3. E-Ticket</span>
+        </div>
+      </div>
+      <div id="bookingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================== E-TICKET VIEW MODAL ======================== -->
+  <div class="modal-backdrop" id="ticketModal" role="dialog" aria-modal="true" aria-label="Digital E-Ticket" hidden>
+    <div class="modal modal-md">
+      <button class="modal-close no-print" type="button" data-close-modal="ticketModal" aria-label="Close ticket">✕</button>
+      <div id="ticketModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================== AUTH MODAL ======================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="modal modal-sm">
+      <button class="modal-close" type="button" data-close-modal="authModal" aria-label="Close sign in">✕</button>
+      <div class="auth-head">
+        <h2 id="authTitle">Sign in to Traval Go</h2>
+        <p class="muted">Sync your trips, wishlists, and saved travelers across devices.</p>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Create Account</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <div class="form-group" id="authNameGroup" hidden>
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" placeholder="traveler@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Sign In</button>
+        <p class="form-hint">Demo mode: data is stored locally in your browser to simulate cloud auth.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== MY TRIPS DRAWER ======================== -->
+  <div class="drawer-backdrop" id="tripsDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="My Trips">
+      <div class="drawer-head">
+        <div>
+          <h2>My Trips</h2>
+          <small class="muted">Synced from Traval Go Cloud</small>
+        </div>
+        <button class="icon-btn" type="button" data-close-drawer="tripsDrawer" aria-label="Close My Trips">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab active" data-trip-filter="all">All</button>
+        <button type="button" class="drawer-tab" data-trip-filter="confirmed">Upcoming</button>
+        <button type="button" class="drawer-tab" data-trip-filter="cancelled">Cancelled</button>
+      </div>
+      <div class="drawer-body" id="tripsDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- ======================== WISHLIST DRAWER ======================== -->
+  <div class="drawer-backdrop" id="wishlistDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Saved Destinations">
+      <div class="drawer-head">
+        <div>
+          <h2>Saved Places</h2>
+          <small class="muted">Your cloud travel wishlist</small>
+        </div>
+        <button class="icon-btn" type="button" data-close-drawer="wishlistDrawer" aria-label="Close Saved Places">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- ======================== TOAST CONTAINER ======================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/data.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
